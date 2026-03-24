@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mesa — Bazuka BURGER</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="mesa-splash">
+  <div class="logo">Bazuka<span>BURGER</span></div>
+  <div class="mesa-num-display">Mesa <strong id="splash-mesa-num">—</strong></div>
+  <div class="loader"><div class="loader-fill"></div></div>
+</div>
+
+<header id="app-header">
+  <div class="header-logo">Bazuka<span>BURGER</span></div>
+  <div class="header-mesa-badge" id="header-mesa-badge">Mesa —</div>
+  <div class="header-actions">
+    <button class="hdr-btn" id="garcom-btn-hdr">
+      <i class="fas fa-bell"></i> Garçom
+    </button>
+    <button class="hdr-btn red" id="fechar-mesa-btn">
+      <i class="fas fa-times-circle"></i> Fechar
+    </button>
+  </div>
+</header>
+
+<div id="category-tabs">
+  <button class="cat-btn active" data-cat="all">🍽️ Todos</button>
+  <button class="cat-btn" data-cat="burgers-preferidos">🍔 Preferidos</button>
+  <button class="cat-btn" data-cat="burgers-especiais">🔥 Especiais</button>
+  <button class="cat-btn" data-cat="entradas">🍟 Entradas</button>
+  <button class="cat-btn" data-cat="combos">🎯 Combos</button>
+  <button class="cat-btn" data-cat="sobremesas">🍰 Sobremesas</button>
+  <button class="cat-btn" data-cat="bebidas">🥤 Bebidas</button>
+  <button class="cat-btn" data-cat="molhos">🫙 Molhos</button>
+</div>
+
+<div id="main-scroll">
+</div>
+
+<div id="cart-bar">
+  <div class="cart-left">
+    <span class="cart-count-pill" id="cart-count-pill">0 itens</span>
+    <span class="cart-label">Ver Carrinho</span>
+  </div>
+  <span class="cart-total" id="cart-bar-total">R$ 0,00</span>
+</div>
+
+<button id="kids-game-btn">🎮 Mini Jogo Kids</button>
+
+<div class="modal-overlay" id="custom-modal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" id="close-custom-modal">×</button>
+    <div class="custom-item-name" id="custom-item-name">Item</div>
+
+    <label class="field-label">Quantidade</label>
+    <div class="qty-row">
+      <button class="qty-btn" id="qty-dec">−</button>
+      <span class="qty-val" id="qty-val">1</span>
+      <button class="qty-btn" id="qty-inc">+</button>
+    </div>
+
+    <div id="extras-section" style="display:none">
+      <label class="field-label">Extras (opcional)</label>
+      <div class="extras-grid" id="extras-grid"></div>
+    </div>
+
+    <div id="ponto-section" style="display:none">
+      <label class="field-label" style="margin-top:.5rem">🥩 Ponto da Carne</label>
+      <div class="ponto-grid" id="ponto-grid">
+        <div class="extra-pill ponto-pill" data-ponto="Mal passado">🩸 Mal passado</div>
+        <div class="extra-pill ponto-pill" data-ponto="Ao ponto para mal">🥩 Ao ponto p/ mal</div>
+        <div class="extra-pill ponto-pill" data-ponto="Ao ponto">🍖 Ao ponto</div>
+        <div class="extra-pill ponto-pill" data-ponto="Ao ponto para bem">🔥 Ao ponto p/ bem</div>
+        <div class="extra-pill ponto-pill" data-ponto="Bem passado">⬛ Bem passado</div>
+      </div>
+    </div>
+
+    <label class="field-label" style="margin-top:.8rem">Observação (opcional)</label>
+    <textarea class="obs-input" id="item-obs" rows="2" placeholder="Ex: sem cebola, sem tomate..."></textarea>
+
+    <button class="confirm-add-btn" id="confirm-add-btn">
+      <i class="fas fa-cart-plus" style="margin-right:6px"></i> Adicionar ao Carrinho
+    </button>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="cart-modal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" id="close-cart-modal">×</button>
+    <div class="modal-title">🛒 Seu Carrinho</div>
+    <div class="modal-sub" id="cart-modal-sub">Mesa —</div>
+
+    <div id="cart-items-container"></div>
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span class="total-val" id="cart-total-val">R$ 0,00</span>
+    </div>
+
+    <textarea class="obs-geral-input" id="obs-geral" rows="2" placeholder="Observação geral do pedido (opcional)..."></textarea>
+
+    <button class="pedir-btn" id="ir-cadastro-btn">
+      <i class="fas fa-arrow-right"></i> Continuar para Identificação
+    </button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cadastro-modal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" id="close-cadastro-modal">×</button>
+    <div style="text-align:center;margin-bottom:1.2rem">
+      <div class="cadastro-icon-wrap">👤</div>
+      <div class="modal-title">Identificação</div>
+      <div class="modal-sub">Informe seus dados para enviar o pedido</div>
+    </div>
+
+    <div class="info-banner">
+      <i class="fas fa-info-circle"></i>
+      Seus dados facilitam o atendimento e o envio do pedido correto para sua mesa.
+    </div>
+
+    <input type="text" class="form-input" id="cad-nome" placeholder="Seu nome *" autocomplete="name">
+    <input type="tel" class="form-input" id="cad-tel" placeholder="Telefone / WhatsApp * (11) 99999-9999" autocomplete="tel">
+    <input type="email" class="form-input" id="cad-email" placeholder="E-mail (opcional)" autocomplete="email">
+
+    <button class="pedir-btn" id="confirmar-pedido-btn">
+      <i class="fas fa-paper-plane"></i> Enviar Pedido
+    </button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="sucesso-modal">
+  <div class="modal-box" style="text-align:center">
+    <div class="modal-handle"></div>
+    <div class="sucesso-icon">✅</div>
+    <div class="modal-title">Pedido Enviado!</div>
+    <div class="sucesso-num" id="sucesso-num">#0000</div>
+    <div class="sucesso-text">Seu pedido foi enviado para a cozinha! <br>Em breve um garçom poderá confirmar. 🍔🔥</div>
+    <button class="pedir-btn" id="sucesso-ok-btn">
+      <i class="fas fa-check"></i> Ótimo!
+    </button>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="fechar-modal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" id="close-fechar-modal">×</button>
+    <div class="modal-title">Fechar Mesa</div>
+    <div class="modal-sub">Confirme o encerramento da sua conta</div>
+
+    <div class="fechar-resumo">
+      <div class="fechar-total-label">Total consumido</div>
+      <div class="fechar-total-val" id="fechar-total-val">R$ 0,00</div>
+    </div>
+
+    <label class="field-label">Forma de pagamento preferida</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.2rem" id="fechar-pay-grid">
+      <div class="garcom-chip" data-pay="PIX">📱 PIX</div>
+      <div class="garcom-chip" data-pay="Cartão de Crédito">💳 Crédito</div>
+      <div class="garcom-chip" data-pay="Cartão de Débito">💳 Débito</div>
+      <div class="garcom-chip" data-pay="Dinheiro">💵 Dinheiro</div>
+    </div>
+
+    <button class="fechar-confirm-btn" id="fechar-confirm-btn">
+      <i class="fas fa-check-circle"></i> Solicitar Fechamento
+    </button>
+    <button class="fechar-cancel-btn" id="close-fechar-modal2">Cancelar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="garcom-modal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" id="close-garcom-modal">×</button>
+    <div style="text-align:center;margin-bottom:1rem">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">🔔</div>
+      <div class="modal-title">Chamar Garçom</div>
+      <div class="modal-sub">Selecione o motivo da solicitação</div>
+    </div>
+
+    <label class="field-label">Motivo *</label>
+    <div class="garcom-chips" id="garcom-chips">
+      <div class="garcom-chip" data-motivo="Preciso de talheres">🍴 Talheres</div>
+      <div class="garcom-chip" data-motivo="Quero fazer mais um pedido">➕ Mais pedido</div>
+      <div class="garcom-chip" data-motivo="Problema com o pedido">⚠️ Problema</div>
+      <div class="garcom-chip" data-motivo="Quero pagar a conta">💳 Pagar conta</div>
+      <div class="garcom-chip" data-motivo="Preciso de guardanapos">🗒️ Guardanapos</div>
+      <div class="garcom-chip" data-motivo="Outro assunto">❓ Outro</div>
+    </div>
+
+    <label class="field-label" style="margin-top:.5rem">Complemento (opcional)</label>
+    <textarea class="obs-input" id="garcom-obs" rows="2" placeholder="Descreva melhor se necessário..."></textarea>
+
+    <button class="garcom-btn" id="confirmar-garcom-btn">
+      <i class="fas fa-bell" style="margin-right:6px"></i> Chamar Garçom
+    </button>
+  </div>
+</div>
+
+<div id="kids-game-overlay">
+  <div class="game-header">
+    <div class="game-title">🦕 DINO RUNNER</div>
+    <button class="game-close-btn" id="close-game-btn">✕ Sair</button>
+  </div>
+  <div id="game-canvas-wrap">
+    <div class="game-score-row">
+      <div>
+        <div class="game-score-label">Pontuação</div>
+        <div class="game-score-val" id="game-score">0</div>
+      </div>
+      <div style="text-align:right">
+        <div class="game-score-label">Recorde</div>
+        <div class="game-score-val" id="game-hiscore">0</div>
+      </div>
+    </div>
+    <canvas id="dino-canvas" width="560" height="220"></canvas>
+    <div class="game-hint" id="game-hint">👆 Toque ou pressione ESPAÇO para pular!</div>
+  </div>
+</div>
+
+<div id="bazuka-toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
